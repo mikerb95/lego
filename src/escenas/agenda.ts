@@ -30,7 +30,7 @@ const agenda: Renderizador<'agenda'> = (escena, ctx) => {
   })
 
   el.append(
-        h('div', 'tl-agenda-cuerpo', [
+    h('div', 'tl-agenda-cuerpo', [
       riel,
       h('div', 'tl-agenda-escala', [h('span', '', ['0 min']), h('span', '', [`${total} min`])]),
       lista,

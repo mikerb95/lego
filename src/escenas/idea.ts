@@ -19,7 +19,7 @@ const idea: Renderizador<'idea'> = (escena) => {
   if (puntos.length > 4) el.classList.add('densa')
 
   el.append(
-        h('div', 'tl-idea-cuerpo', [frase ? h('p', 'tl-idea-frase', conAcento(frase)) : null, grilla]),
+    h('div', 'tl-idea-cuerpo', [frase ? h('p', 'tl-idea-frase', conAcento(frase)) : null, grilla]),
   )
   return { el, paso: (n) => revelar(tarjetas, n) }
 }

@@ -1,12 +1,12 @@
-import type { Escena, Renderizador } from '../tipos'
+import type { Renderizador } from '../tipos'
 
 /* Utilidades compartidas por las escenas generales (lego-00). Viven aquí porque
    registro.ts trata cada archivo de src/escenas como una escena; las demás
-   escenas generales las importan con `import { h, cabecera } from './portada'`. */
+   escenas generales las importan con `import { h, raiz } from './portada'`. */
 
 type Hijo = Node | string | null | undefined | false
 
-/** Crea un elemento con clases y atributos. `props.texto` llena textContent. */
+/** Crea un elemento con clases, hijos (nodos o texto) y atributos. */
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   clases = '',
@@ -32,17 +32,12 @@ export function conAcento(texto: string): Node[] {
   )
 }
 
-/** Kicker y título de la escena con las clases comunes de base.css. */
-export function cabecera(escena: Escena, extra = ''): HTMLElement {
-  return h('header', `tl-cab ${extra}`.trim(), [
-    h('p', 'tl-kicker', [escena.kicker]),
-    h('h2', 'tl-titulo', conAcento(escena.titulo)),
-  ])
-}
-
-/** Raíz de una escena general: ocupa el lienzo completo. */
-export function raiz(tipo: string, oscura = false): HTMLElement {
-  return h('section', `tl-esc tl-${tipo}${oscura ? ' oscura' : ''}`, [], { 'data-tipo': tipo })
+/** Raíz de una escena general. Normal: va dentro de .tl-cuerpo, bajo la cabecera
+ *  que pinta el motor. `propia`: el motor no pinta cabecera y la raíz ocupa el
+ *  lienzo entero (la escena pone su kicker y su título). */
+export function raiz(tipo: string, { propia = false, oscura = false } = {}): HTMLElement {
+  const clases = [`tl-${tipo}`, 'tl-gen', propia && 'tl-propia tl-marco', oscura && 'oscura'].filter(Boolean).join(' ')
+  return h('div', clases)
 }
 
 /** Enciende los elementos cuyo índice es menor que `n` (sirve hacia atrás). */
@@ -68,7 +63,7 @@ export function ladrillo(color: string, botones = 4, clases = ''): HTMLElement {
 }
 
 const portada: Renderizador<'portada'> = (escena, ctx) => {
-  const el = raiz('portada', true)
+  const el = raiz('portada', { propia: true, oscura: true })
   const firma = escena.datos.firma ?? ctx.taller.firma
 
   const pila = h('div', 'tl-portada-pila', [], { 'aria-hidden': 'true' })

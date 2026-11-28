@@ -6,7 +6,7 @@ const CIRC = 2 * Math.PI * R
 
 /** Reto en equipos: consigna y criterios a la izquierda, cronómetro grande a la derecha.
  *  El cronómetro arranca al llegar a la escena; un clic sobre él lo pausa o lo reanuda. */
-const reto: Renderizador<'reto'> = (escena) => {
+const reto: Renderizador<'reto'> = (escena, ctx) => {
   const el = raiz('reto')
   const { consigna, minutos, criterios, pista } = escena.datos
   const total = Math.max(1, minutos * 60)
@@ -33,7 +33,7 @@ const reto: Renderizador<'reto'> = (escena) => {
   })
 
   el.append(
-        h('div', 'tl-reto-cuerpo', [
+    h('div', 'tl-reto-cuerpo', [
       h('div', 'tl-reto-texto', [
         h('p', 'tl-reto-consigna', conAcento(consigna)),
         h('div', 'tl-tarjeta tl-reto-criterios', [
@@ -99,7 +99,7 @@ const reto: Renderizador<'reto'> = (escena) => {
       if (llego) return
       llego = true
       requestAnimationFrame(() => el.classList.add('llego'))
-      arrancar()
+      if (!ctx.presentador) arrancar() // en la miniatura del presentador no corre
     },
     salir: () => {
       cancelAnimationFrame(raf)

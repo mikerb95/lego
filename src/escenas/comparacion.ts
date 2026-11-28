@@ -17,7 +17,7 @@ const comparacion: Renderizador<'comparacion'> = (escena) => {
     ])
 
   el.append(
-        h('div', 'tl-comparacion-cuerpo', [
+    h('div', 'tl-comparacion-cuerpo', [
       columna('izq', izquierda, 0),
       h('div', 'tl-comparacion-flecha', ['→'], { 'aria-hidden': 'true' }),
       columna('der', derecha, Math.min(izquierda.items.length, 3)),

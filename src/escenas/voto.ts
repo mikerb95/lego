@@ -22,7 +22,7 @@ const voto: Renderizador<'voto'> = (escena) => {
     : null
 
   el.append(
-        h('div', 'tl-voto-cuerpo', [
+    h('div', 'tl-voto-cuerpo', [
       h('p', 'tl-voto-enunciado', conAcento(enunciado)),
       h('ol', 'tl-voto-ops', filas),
       h('p', 'tl-voto-mano tl-nota', ['Levante la mano por su opción']),
