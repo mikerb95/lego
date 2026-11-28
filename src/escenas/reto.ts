@@ -86,11 +86,10 @@ const reto: Renderizador<'reto'> = (escena, ctx) => {
   }
 
   crono.addEventListener('click', (e) => {
-    e.stopPropagation() // que el clic no avance la escena
+    e.stopPropagation()
     if (corriendo) pausar()
     else arrancar()
   })
-  crono.addEventListener('keydown', (e) => e.stopPropagation())
 
   let llego = false
   return {

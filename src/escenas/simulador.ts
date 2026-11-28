@@ -26,7 +26,7 @@ interface Orden { nombre: string; args: string[]; crudo: string }
 const ALIAS: Record<string, string> = { av: 'avanzar', re: 'atras', 'atrás': 'atras', gi: 'girar', de: 'derecha', iz: 'izquierda' }
 
 /** Parte una línea como el panel: separa por `;` y `repetir n:` repite todo lo que sigue. */
-export function analizar(linea: string): Orden[] {
+function analizar(linea: string): Orden[] {
   const trozos = linea.split(/;|\n/).map((s) => s.trim()).filter(Boolean)
   const out: Orden[] = []
   for (let i = 0; i < trozos.length; i++) {
@@ -236,6 +236,7 @@ const render: Renderizador<'simulador'> = (escena, ctx) => {
   function paso(n: number) {
     const k = Math.max(0, Math.min(n, plan.length))
     parar()
+    robot.classList.remove('choca')
     marcar(k)
     decir('')
     const anima = !reducido && k > 0 && k === anterior + 1
@@ -287,7 +288,6 @@ const render: Renderizador<'simulador'> = (escena, ctx) => {
       }
       raf = requestAnimationFrame(cuadro)
     }
-    robot.classList.remove('choca')
     raf = requestAnimationFrame(cuadro)
   }
 
