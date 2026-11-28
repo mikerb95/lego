@@ -70,6 +70,23 @@ app.innerHTML = `
     </section>
   </main>`
 
+/**
+ * Marcas mínimas en notas, siPreguntan y técnico: `código` y **negrita**.
+ * Se arman nodos de texto (nunca innerHTML), así que el contenido no puede
+ * inyectar HTML. Dentro del código no se interpretan asteriscos.
+ */
+function marcas(texto: string): Node[] {
+  const nodos: Node[] = []
+  texto.split(/(`[^`\n]+`)/).forEach((trozo) => {
+    if (/^`[^`\n]+`$/.test(trozo)) return void nodos.push(el('code', 'pr-code', trozo.slice(1, -1)))
+    trozo.split(/(\*\*[^*\n]+?\*\*)/).forEach((t) => {
+      if (/^\*\*[^*\n]+?\*\*$/.test(t)) nodos.push(el('strong', '', t.slice(2, -2)))
+      else if (t) nodos.push(document.createTextNode(t))
+    })
+  })
+  return nodos
+}
+
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => app.querySelector<T>(s)!
 $('h1').textContent = taller.titulo
 if (deprueba) {
@@ -116,7 +133,8 @@ function pintar() {
   const alineadas = e.notas.length === n + 1
   notas.replaceChildren(
     ...e.notas.map((t, k) => {
-      const li = el('li', alineadas ? (k < paso ? 'ya' : k === paso ? 'ahora' : '') : '', t)
+      const li = el('li', alineadas ? (k < paso ? 'ya' : k === paso ? 'ahora' : '') : '')
+      li.append(...marcas(t))
       return li
     }),
   )
@@ -127,7 +145,11 @@ function pintar() {
   $('[data-preguntan-lista]').replaceChildren(
     ...sp.map(({ p, r }) => {
       const det = el('details')
-      det.append(el('summary', '', p), el('p', '', r))
+      const sum = el('summary')
+      sum.append(...marcas(p))
+      const res = el('p')
+      res.append(...marcas(r))
+      det.append(sum, res)
       return det
     }),
   )
@@ -138,7 +160,7 @@ function pintar() {
     ...tec.map(({ termino, texto }) => {
       const li = el('li')
       if (termino) li.append(el('b', '', `${termino}: `))
-      li.append(texto)
+      li.append(...marcas(texto))
       return li
     }),
   )

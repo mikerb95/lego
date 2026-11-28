@@ -13,11 +13,16 @@ const MS_ANTES_SALIDA = 260
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 
-/** Clase de color de la salida, igual que el panel: error en rojo, ayuda en amarillo. */
-function claseSalida(cmd: string, salida: string): string {
-  if (/^\s*(error|✗)/i.test(salida)) return 'error'
-  if (/^(ayuda|help|\?)$/i.test(cmd.trim())) return 'ayuda'
-  return 'salida'
+/** Clase de color por línea de salida, igual que el panel: error en rojo,
+ *  ayuda en amarillo, cierre "listo (n órdenes)" en gris, el resto celeste. */
+function salidaHtml(cmd: string, salida: string): string {
+  const ayuda = /^(ayuda|help|\?)$/i.test(cmd.trim())
+  return salida.split('\n').map((l) => {
+    const cls = /^\s*(error|✗)/i.test(l) ? 'error' : /^\s*listo\b/i.test(l) ? 'fin' : ayuda ? 'ayuda' : 'salida'
+    // Solo se corta en los separadores (" · " o dos espacios): "motor grande" nunca se parte.
+    const trozos = l.split(/( · |\s{2,})/).map((t, i) => i % 2 ? `${esc(t)}<wbr>` : `<span class="tl-terminal-nw">${esc(t)}</span>`).join('')
+    return `<div class="${cls}">${trozos || '&nbsp;'}</div>`
+  }).join('')
 }
 
 const render: Renderizador<'terminal'> = (escena, ctx) => {
@@ -35,9 +40,9 @@ const render: Renderizador<'terminal'> = (escena, ctx) => {
         <span class="tl-terminal-parar">PARAR</span>
       </div>
       <div class="tl-terminal-salida" role="log" aria-live="polite"></div>
-      <div class="tl-terminal-linea"><span class="pr">${PROMPT}</span><span class="tl-terminal-escribe"></span><span class="tl-terminal-cursor"></span></div>
+      <div class="tl-terminal-linea"><span class="tl-terminal-pr">${PROMPT}</span><span class="tl-terminal-escribe"></span><span class="tl-terminal-cursor"></span></div>
     </div>
-    ${conNotas ? `<aside class="tl-terminal-notas">${lineas.map((l, i) => `<div class="tl-terminal-nota" data-i="${i}"><span class="tl-ficha t1">${esc(l.cmd.split(/\s+/)[0])}</span><p>${esc(l.nota ?? '')}</p></div>`).join('')}</aside>` : ''}`
+    ${conNotas ? `<aside class="tl-terminal-notas">${lineas.map((l, i) => l.nota ? `<div class="tl-terminal-nota" data-i="${i}"><span class="tl-ficha t1">${esc(l.cmd.length > 22 ? l.cmd.split(/[\s:]+/)[0] : l.cmd)}</span><p>${esc(l.nota)}</p></div>` : '').join('')}</aside>` : ''}`
 
   const salida = el.querySelector('.tl-terminal-salida') as HTMLElement
   const escribe = el.querySelector('.tl-terminal-escribe') as HTMLElement
@@ -51,16 +56,16 @@ const render: Renderizador<'terminal'> = (escena, ctx) => {
     const l = lineas[i]
     const d = document.createElement('div')
     d.className = 'tl-terminal-bloque'
-    d.innerHTML = `<div class="cmd"><span class="pr">${PROMPT}</span> <span class="txt">${esc(l.cmd)}</span></div>`
-      + (conSalida && l.salida ? `<div class="${claseSalida(l.cmd, l.salida)}">${esc(l.salida)}</div>` : '')
+    d.innerHTML = `<div class="cmd"><span class="tl-terminal-pr">${PROMPT}</span> <span class="txt">${esc(l.cmd)}</span></div>`
+      + (conSalida && l.salida ? salidaHtml(l.cmd, l.salida) : '')
     return d
   }
 
   function pintarNotas(k: number) {
-    notas.forEach((n, i) => {
-      const tiene = !!lineas[i].nota
-      n.classList.toggle('activa', i === k - 1 && tiene)
-      n.classList.toggle('vista', i < k - 1 && tiene)
+    notas.forEach((n) => {
+      const i = Number(n.dataset.i)
+      n.classList.toggle('activa', i === k - 1)
+      n.classList.toggle('vista', i < k - 1)
     })
   }
 
@@ -72,7 +77,7 @@ const render: Renderizador<'terminal'> = (escena, ctx) => {
     pintarNotas(k)
     const anima = !reducido && k > 0 && k === anterior + 1
     const hasta = anima ? k - 1 : k
-    if (k === 0) {
+    if (hasta === 0) {
       const d = document.createElement('div')
       d.className = 'fin'
       d.textContent = 'Terminal del robot. Escribe ayuda para ver los comandos.'

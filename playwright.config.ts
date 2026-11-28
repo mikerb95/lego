@@ -16,6 +16,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5180',
     trace: 'off',
+    // Sin animaciones: las capturas y las medidas muestran el estado final de cada paso.
+    reducedMotion: 'reduce',
   },
   webServer: {
     command: 'npm run dev',

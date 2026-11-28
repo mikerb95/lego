@@ -27,7 +27,7 @@ const cierre: Renderizador<'cierre'> = (escena) => {
     el,
     paso: (n) => {
       revelar(items, n)
-      sig?.classList.toggle('on', n >= ideas.length)
+      sig?.classList.toggle('visto', n >= ideas.length)
     },
   }
 }

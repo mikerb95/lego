@@ -1,0 +1,233 @@
+{
+  "errores": [],
+  "sinLienzo": false,
+  "recargas": 0,
+  "hallazgos": [
+    {
+      "escena": "robot",
+      "tipo": "robot",
+      "paso": 0,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        }
+      ]
+    },
+    {
+      "escena": "robot",
+      "tipo": "robot",
+      "paso": 1,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        }
+      ]
+    },
+    {
+      "escena": "robot",
+      "tipo": "robot",
+      "paso": 2,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        }
+      ]
+    },
+    {
+      "escena": "robot",
+      "tipo": "robot",
+      "paso": 3,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        }
+      ]
+    },
+    {
+      "escena": "robot",
+      "tipo": "robot",
+      "paso": 4,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        }
+      ]
+    },
+    {
+      "escena": "terminal",
+      "tipo": "terminal",
+      "paso": 0,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "span.tl-terminal-sim",
+          "texto": "simulación",
+          "lados": "14px"
+        }
+      ]
+    },
+    {
+      "escena": "terminal",
+      "tipo": "terminal",
+      "paso": 1,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "span.tl-terminal-sim",
+          "texto": "simulación",
+          "lados": "14px"
+        }
+      ]
+    },
+    {
+      "escena": "terminal",
+      "tipo": "terminal",
+      "paso": 2,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "span.tl-terminal-sim",
+          "texto": "simulación",
+          "lados": "14px"
+        }
+      ]
+    },
+    {
+      "escena": "terminal",
+      "tipo": "terminal",
+      "paso": 3,
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "span.tl-terminal-sim",
+          "texto": "simulación",
+          "lados": "14px"
+        }
+      ]
+    }
+  ]
+}

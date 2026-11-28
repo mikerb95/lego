@@ -34,7 +34,7 @@ const voto: Renderizador<'voto'> = (escena) => {
   const paso = (n: number) => {
     const revelada = n >= 1 && correcta !== undefined
     el.classList.toggle('revelada', revelada)
-    exp?.classList.toggle('on', n >= 1)
+    exp?.classList.toggle('visto', n >= 1)
   }
   return { el, paso }
 }

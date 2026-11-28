@@ -34,7 +34,7 @@ for (const nombre of Object.keys(FUENTES) as NombreTaller[]) {
       test.skip(!t, 'archivo pendiente')
       const escenas = t!.escenas.reduce((s, e) => s + e.minutos, 0)
       const bloques = t!.bloques.reduce((s, b) => s + b.minutos, 0)
-      const tolerancia = Math.max(5, t!.minutosTotales * 0.1)
+      const tolerancia = Math.max(t!.minutosTotales <= 20 ? 1 : 5, t!.minutosTotales * 0.1)
       expect(Math.abs(escenas - t!.minutosTotales), `escenas suman ${escenas} min, minutosTotales=${t!.minutosTotales}`).toBeLessThanOrEqual(tolerancia)
       expect(Math.abs(bloques - t!.minutosTotales), `bloques suman ${bloques} min, minutosTotales=${t!.minutosTotales}`).toBeLessThanOrEqual(tolerancia)
     })
@@ -63,6 +63,20 @@ for (const nombre of Object.keys(FUENTES) as NombreTaller[]) {
     })
   })
 }
+
+test('taller.ts es la exposición corta: sin voto, reto, agenda ni descanso, sin siPreguntan, unos 10 min', async () => {
+  const t = await cargarTaller('taller')
+  test.skip(!t, 'archivo pendiente')
+  const prohibidos = ['voto', 'reto', 'agenda', 'descanso']
+  const errores: string[] = []
+  for (const e of t!.escenas) {
+    if (prohibidos.includes(e.datos.tipo)) errores.push(`${e.id}: tipo ${e.datos.tipo} no va en la exposición corta`)
+    if (e.siPreguntan?.length) errores.push(`${e.id}: tiene siPreguntan`)
+  }
+  if (t!.minutosTotales < 7 || t!.minutosTotales > 13) errores.push(`minutosTotales=${t!.minutosTotales}, se esperaba alrededor de 10`)
+  if (t!.escenas.length < 8 || t!.escenas.length > 11) errores.push(`${t!.escenas.length} escenas, se esperaban 9 o 10`)
+  expect(errores, errores.join('\n')).toEqual([])
+})
 
 test('muestras.ts tiene una escena de cada tipo', async () => {
   const t = await cargarTaller('muestras')

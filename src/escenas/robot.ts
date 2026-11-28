@@ -21,8 +21,9 @@ function motor(id: IdParte, letra: string, x: number, y: number, cable: string):
   return `<g class="tl-robot-parte" data-parte="${id}">
     <path class="tl-robot-cable" d="${cable}"/>
     <rect class="tl-robot-forma" x="${x}" y="${y}" width="150" height="104" rx="22"/>
-    <circle class="tl-robot-rueda" cx="${x + 56}" cy="${y + 52}" r="36"/>
-    <path class="tl-robot-eje" d="M${x + 56} ${y + 38}v28M${x + 42} ${y + 52}h28"/>
+    <circle class="tl-robot-rueda" cx="${x + 56}" cy="${y + 52}" r="38"/>
+    <circle class="tl-robot-llanta" cx="${x + 56}" cy="${y + 52}" r="22"/>
+    <path class="tl-robot-eje" d="M${x + 56} ${y + 44}v16M${x + 48} ${y + 52}h16"/>
     <text class="tl-robot-letra" x="${x + 122}" y="${y + 62}">${letra}</text>
   </g>`
 }
@@ -68,7 +69,7 @@ function dibujo(): string {
     [444, 142], [346, 446], [444, 446], [542, 446],
   ].map(([x, y]) => `<rect class="tl-robot-puerto" x="${x - 6}" y="${y - 6}" width="24" height="24" rx="5"/>`).join('')
 
-  return `<svg class="tl-robot-svg" viewBox="0 0 900 600" role="img" aria-label="Robot LEGO: hub con pantalla y parlante, motores grandes en A y D, sensor ultrasónico en 4">
+  return `<svg class="tl-robot-svg" viewBox="44 8 812 574" role="img" aria-label="Robot LEGO: hub con pantalla y parlante, motores grandes en A y D, sensor ultrasónico en 4">
     ${motor('motorA', 'A', 60, 168, 'M210 220H300')}
     ${motor('motorD', 'D', 690, 168, 'M690 220H600')}
     ${vacio('motorB', 'B', 110, 340, 110, 80, 'error')}
@@ -96,7 +97,7 @@ function dibujo(): string {
 const render: Renderizador<'robot'> = (escena) => {
   const { partes } = escena.datos
   const el = document.createElement('div')
-  el.className = 'tl-cuerpo tl-robot'
+  el.className = 'tl-robot'
   el.innerHTML = `
     <div class="tl-robot-lamina">${dibujo()}</div>
     <aside class="tl-robot-lado">

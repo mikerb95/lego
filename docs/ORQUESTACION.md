@@ -23,6 +23,7 @@ Cada sesión escribe SOLO en sus archivos. Nada de commits.
 | lego-00 | Escenas generales | `src/escenas/{portada,agenda,idea,comparacion,flujo,voto,reto,seguridad,descanso,cierre}.ts` + `src/estilos/escenas.css` |
 | lego-8c | Escenas del robot | `src/escenas/{robot,terminal,simulador,demo}.ts` + `src/estilos/robot.css`, `docs/robot.md` |
 | lego-df | Galería de pruebas y QA | `src/contenido/muestras.ts`, `e2e/*`, `playwright.config.ts`, `docs/qa.md` |
+| lego-b5 | Despliegue en Vercel | `vercel.json`, `.vercel/` (preview ya; producción solo cuando lego-45 lo diga) |
 
 ## Convenciones
 - Cada `src/escenas/<tipo>.ts` hace `export default` de un `Renderizador<'<tipo>'>` (ver tipos.ts). Clases CSS con prefijo `tl-<tipo>-`.

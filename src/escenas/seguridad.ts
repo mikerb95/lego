@@ -25,7 +25,8 @@ const seguridad: Renderizador<'seguridad'> = (escena) => {
   )
   const lista = h('div', 'tl-seguridad-reglas', tarjetas)
   lista.style.setProperty('--n', String(reglas.length))
-  if (reglas.length > 4) el.classList.add('densa')
+  if (reglas.length >= 4) el.classList.add('densa')
+  if (reglas.length >= 5) el.classList.add('muy')
 
   el.append(h('div', 'tl-seguridad-cuerpo', [semaforo, lista]))
 

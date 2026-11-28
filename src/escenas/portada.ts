@@ -42,7 +42,7 @@ export function raiz(tipo: string, { propia = false, oscura = false } = {}): HTM
 
 /** Enciende los elementos cuyo índice es menor que `n` (sirve hacia atrás). */
 export function revelar(items: Element[], n: number): void {
-  items.forEach((el, i) => el.classList.toggle('on', i < n))
+  items.forEach((el, i) => el.classList.toggle('visto', i < n))
 }
 
 /** mm:ss con cifras tabulares. */
