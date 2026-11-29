@@ -68,3 +68,11 @@ y el mismo PARAR protegen a los tres.
   Un paso por línea de `programa`. Comandos que no mueven (pitar, pantalla, sensor) se muestran sin moverse.
 - `demo`: QR y enlace a `https://robot.classify.in.net/?modo=<modo>` (en modo chat, sin parámetro),
   lista de pedidos para decir en voz alta y el plan B siempre visible.
+
+## Pendiente para una segunda ronda (QA de lego-df, no bloqueante)
+Código congelado para el despliegue; aplicar solo si el usuario pide otra ronda.
+Textos bajo 16 px en el lienzo de 1600x900:
+1. robot: etiquetas "vacío" y "error" de B, C, 1, 2 y 3 a 15 px y con poco contraste (`.tl-robot-vacio` en `src/estilos/robot.css`).
+2. terminal: la ficha "SIMULACIÓN" a 14 px (`.tl-terminal-sim`).
+3. simulador (solo galería): "posición", "mira al", "celda" a 14 px (`.tl-simulador-estado span`).
+Arreglo: subirlas a 16 px o más (y oscurecer `.tl-robot-vacio`).

@@ -1,0 +1,74 @@
+{
+  "errores": [],
+  "medidas": [
+    {
+      "lienzo": 5,
+      "escena": "robot",
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "error",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        },
+        {
+          "selector": "text",
+          "texto": "vacío",
+          "lados": "15px"
+        }
+      ]
+    },
+    {
+      "lienzo": 6,
+      "escena": "terminal",
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "span.tl-terminal-sim",
+          "texto": "simulación",
+          "lados": "14px"
+        }
+      ]
+    },
+    {
+      "lienzo": 7,
+      "escena": "simulador",
+      "salidas": [],
+      "recortes": [],
+      "diminutos": [
+        {
+          "selector": "span",
+          "texto": "posición",
+          "lados": "14px"
+        },
+        {
+          "selector": "span",
+          "texto": "mira al",
+          "lados": "14px"
+        },
+        {
+          "selector": "span",
+          "texto": "celda",
+          "lados": "14px"
+        }
+      ]
+    }
+  ]
+}
